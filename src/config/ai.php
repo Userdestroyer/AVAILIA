@@ -37,6 +37,11 @@ return [
             'anthropic' => 'anthropic',
             'x-ai' => 'xai',
             'openai' => 'openai',
+            // Сильны в коде и дёшевы — для расширений в IDE (шлюз «Код»)
+            'qwen' => 'qwen',
+            'deepseek' => 'deepseek',
+            'moonshotai' => 'moonshot',
+            'z-ai' => 'zai',
         ],
         // Картинки: GPT Image, Nano Banana, Grok Image, Seedream (у Polza Seedream и Grok — под двумя префиксами)
         'image_vendors' => [

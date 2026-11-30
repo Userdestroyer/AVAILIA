@@ -38,10 +38,10 @@ class AiModelSeeder extends Seeder
     ];
 
     private const CAPABILITIES = [
-        'anthropic' => [Capability::Reasoning, Capability::Images, Capability::Files],
-        'google' => [Capability::Temperature, Capability::Reasoning, Capability::Images, Capability::Files],
-        'xai' => [Capability::Temperature, Capability::Reasoning, Capability::Images, Capability::Files],
-        'openai' => [Capability::Reasoning, Capability::Images, Capability::Files],
+        'anthropic' => [Capability::Reasoning, Capability::Images, Capability::Files, Capability::Tools],
+        'google' => [Capability::Temperature, Capability::Reasoning, Capability::Images, Capability::Files, Capability::Tools],
+        'xai' => [Capability::Temperature, Capability::Reasoning, Capability::Images, Capability::Files, Capability::Tools],
+        'openai' => [Capability::Reasoning, Capability::Images, Capability::Files, Capability::Tools],
     ];
 
     private const MODELS = [

@@ -50,6 +50,7 @@ class LimitsController extends Controller
             'name' => ['sometimes', 'string', 'max:60'],
             'text_monthly' => $money,
             'agent_monthly' => $money,
+            'code_monthly' => $money,
             'content_tokens_monthly' => ['nullable', 'integer', 'min:0', 'max:100000000'],
             'sessions_per_week' => ['sometimes', 'numeric', 'between:0.5,50'],
             'session_hours' => ['sometimes', 'integer', 'between:1,72'],
@@ -86,7 +87,7 @@ class LimitsController extends Controller
     private static function presentPlan(Plan $plan): array
     {
         return [
-            ...$plan->only('id', 'code', 'name', 'description', 'text_monthly', 'agent_monthly', 'content_tokens_monthly', 'sessions_per_week', 'session_hours'),
+            ...$plan->only('id', 'code', 'name', 'description', 'text_monthly', 'agent_monthly', 'code_monthly', 'content_tokens_monthly', 'sessions_per_week', 'session_hours'),
             'users_count' => $plan->users()->count(),
             // Во что месячные суммы превращаются в окнах — видно сразу при калибровке
             'windows' => collect([UsageScope::Text, UsageScope::Agent])->mapWithKeys(fn (UsageScope $scope) => [$scope->value => [

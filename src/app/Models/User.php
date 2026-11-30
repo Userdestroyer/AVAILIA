@@ -85,6 +85,19 @@ class User extends Authenticatable
         return $this->hasMany(UserFile::class);
     }
 
+    /**
+     * Ключи для расширений в IDE (шлюз «Код»).
+     */
+    public function apiKeys(): HasMany
+    {
+        return $this->hasMany(ApiKey::class);
+    }
+
+    public function codeRequests(): HasMany
+    {
+        return $this->hasMany(CodeRequest::class);
+    }
+
     public function tags(): HasMany
     {
         return $this->hasMany(Tag::class);

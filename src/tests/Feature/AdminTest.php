@@ -93,6 +93,6 @@ class AdminTest extends TestCase
         $this->assertSame(['10.500000', '50.000000', null], [$offer->price_input, $offer->price_output, $offer->price_cache_read]);
         $this->assertSame([200000, 64000], [$offer->context_length, $offer->max_output_tokens]);
         // Рассуждения и файлы из сидера пропали — в каталоге их больше нет; поиск у Polza есть всегда
-        $this->assertEqualsCanonicalizing(['temperature', 'images', 'web_search'], $offer->capabilities->map(fn ($row) => $row->capability->value)->all());
+        $this->assertEqualsCanonicalizing(['temperature', 'images', 'tools', 'web_search'], $offer->capabilities->map(fn ($row) => $row->capability->value)->all());
     }
 }

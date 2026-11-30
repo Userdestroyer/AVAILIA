@@ -73,7 +73,7 @@ class UsageMeter
             ->keyBy(fn (UsageWindow $w) => "{$w->scope->value}.{$w->kind}");
 
         $summary = [];
-        foreach ([UsageScope::Text, UsageScope::Agent] as $scope) {
+        foreach ([UsageScope::Text, UsageScope::Agent, UsageScope::Code] as $scope) {
             foreach (UsageWindow::KINDS as $kind) {
                 $window = $windows["{$scope->value}.{$kind}"] ?? null;
                 $summary[$scope->value][$kind] = [

@@ -15,6 +15,10 @@ class VendorSeeder extends Seeder
             ['slug' => 'xai', 'name' => 'xAI', 'product' => 'Grok'],
             ['slug' => 'openai', 'name' => 'OpenAI', 'product' => 'ChatGPT'],
             ['slug' => 'bytedance', 'name' => 'ByteDance', 'product' => 'Seedream'],
+            ['slug' => 'qwen', 'name' => 'Alibaba', 'product' => 'Qwen'],
+            ['slug' => 'deepseek', 'name' => 'DeepSeek', 'product' => 'DeepSeek'],
+            ['slug' => 'moonshot', 'name' => 'Moonshot AI', 'product' => 'Kimi'],
+            ['slug' => 'zai', 'name' => 'Z.ai', 'product' => 'GLM'],
         ];
 
         foreach ($vendors as $sort => $vendor) {

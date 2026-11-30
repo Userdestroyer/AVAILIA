@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\LimitsController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CodeController;
 use App\Http\Controllers\ContextController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImageController;
@@ -44,6 +45,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/images/{chat}', [ImageController::class, 'show'])->whereUuid('chat')->name('images.chat');
     Route::post('/images/messages', [ImageController::class, 'store'])->name('images.messages');
     Route::get('/images/messages/{message}', [ImageController::class, 'status'])->name('images.messages.status');
+    Route::get('/code', [CodeController::class, 'index'])->name('code');
+    Route::post('/code/keys', [CodeController::class, 'store'])->name('code.keys.store');
+    Route::delete('/code/keys/{key}', [CodeController::class, 'destroy'])->whereNumber('key')->name('code.keys.destroy');
     Route::inertia('/video', 'Mode/Placeholder', ['mode' => 'video'])->name('video');
     Route::inertia('/audio', 'Mode/Placeholder', ['mode' => 'audio'])->name('audio');
     Route::middleware('can:admin')->prefix('admin')->name('admin.')->group(function () {

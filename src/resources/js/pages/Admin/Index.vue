@@ -75,6 +75,7 @@ const plans = reactive(props.plans.map((p) => ({ ...p })));
 const PLAN_FIELDS = [
     { key: 'text_monthly', label: 'Текст, ₽/мес' },
     { key: 'agent_monthly', label: 'Агенты, ₽/мес' },
+    { key: 'code_monthly', label: 'Код, ₽/мес' },
     { key: 'content_tokens_monthly', label: 'Токены/мес' },
     { key: 'sessions_per_week', label: 'Сессий в неделю' },
     { key: 'session_hours', label: 'Часов в сессии' },
@@ -349,7 +350,7 @@ const providerName = computed(() => props.providers.find((p) => p.slug === tab.v
                             </label>
                         </div>
                         <div class="grid gap-1 text-xs text-fg/60 sm:grid-cols-2">
-                            <span v-for="[key, label] in [['text_monthly', 'Текст'], ['agent_monthly', 'Агенты']]" :key="key">
+                            <span v-for="[key, label] in [['text_monthly', 'Текст'], ['agent_monthly', 'Агенты'], ['code_monthly', 'Код']]" :key="key">
                                 {{ label }}:
                                 <template v-if="windowsOf(plan, key)">неделя {{ windowMoney(windowsOf(plan, key).week) }}, сессия {{ windowMoney(windowsOf(plan, key).session) }}</template>
                                 <template v-else>без ограничений</template>

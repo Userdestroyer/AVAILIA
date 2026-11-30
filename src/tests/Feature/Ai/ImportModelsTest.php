@@ -32,7 +32,7 @@ class ImportModelsTest extends TestCase
             'top_provider' => [
                 'context_length' => 400000,
                 'max_completion_tokens' => 64000,
-                'supported_parameters' => ['temperature'],
+                'supported_parameters' => ['temperature', 'tools'],
                 'pricing' => ['prompt_per_million' => '12', 'completion_per_million' => '60', 'currency' => 'RUB'],
             ],
         ];
@@ -53,6 +53,7 @@ class ImportModelsTest extends TestCase
             // Старше двух самых свежих — не берём
             $item('anthropic/claude-sonnet-4.5', 'Anthropic: Claude Sonnet 4.5', 100),
             $item('x-ai/grok-5', 'SpaceXAI: Grok 5', 250),
+            $item('qwen/qwen3.8-flash', 'Qwen: Qwen3.8 Flash', 260),
             // Вендора нет в списке импорта
             $item('mistralai/mistral-large', 'Mistral: Large', 400),
         ];
@@ -61,15 +62,16 @@ class ImportModelsTest extends TestCase
         $this->artisan('models:import', ['--limit' => 2])->assertSuccessful();
 
         $polza = Provider::where('slug', 'polza')->value('id');
-        $imported = AiModel::whereIn('slug', ['claude-opus-6', 'grok-5'])->with('offerings.capabilities')->orderBy('slug')->get();
-        $this->assertSame(['Claude Opus 6', 'Grok 5'], $imported->pluck('name')->all());
-        $this->assertSame([false, false], $imported->pluck('is_active')->all());
+        $imported = AiModel::whereIn('slug', ['claude-opus-6', 'grok-5', 'qwen3.8-flash'])->with('offerings.capabilities', 'vendor')->orderBy('slug')->get();
+        $this->assertSame(['Claude Opus 6', 'Grok 5', 'Qwen3.8 Flash'], $imported->pluck('name')->all());
+        $this->assertSame([false, false, false], $imported->pluck('is_active')->all());
+        $this->assertSame('Qwen', $imported[2]->vendor->product);
 
         $offer = $imported[0]->offerings->sole();
         $this->assertSame([$polza, 'anthropic/claude-opus-6', '12.000000', '60.000000', 400000], [
             $offer->provider_id, $offer->external_id, $offer->price_input, $offer->price_output, $offer->context_length,
         ]);
-        $this->assertEqualsCanonicalizing(['temperature', 'images', 'files', 'web_search'], $offer->capabilities->map(fn ($row) => $row->capability->value)->all());
+        $this->assertEqualsCanonicalizing(['temperature', 'images', 'files', 'tools', 'web_search'], $offer->capabilities->map(fn ($row) => $row->capability->value)->all());
 
         $this->assertFalse(AiModel::where('slug', 'claude-sonnet-4.5')->exists());
         $this->assertFalse(AiModel::where('slug', 'mistral-large')->exists());

@@ -16,6 +16,8 @@ enum Capability: string
     case Images = 'images';
     // Файлы (PDF и т.п.) во входных сообщениях
     case Files = 'files';
+    // Вызывает инструменты (tools) — без этого агенты в IDE не прочтут файл и не запустят команду
+    case Tools = 'tools';
     // Поиск в интернете; settings: {max_uses, domains} — соблюдает ли лимит поисков и список сайтов.
     // Формат запроса с поиском — знание провайдера (AiProvider::searchFormat)
     case WebSearch = 'web_search';
@@ -27,6 +29,7 @@ enum Capability: string
             self::Reasoning => 'Рассуждения',
             self::Images => 'Картинки',
             self::Files => 'Файлы',
+            self::Tools => 'Инструменты',
             self::WebSearch => 'Поиск',
         };
     }

@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 #[Fillable([
     'code', 'name', 'description', 'price_monthly', 'currency',
-    'text_monthly', 'agent_monthly', 'content_tokens_monthly', 'sessions_per_week', 'session_hours',
+    'text_monthly', 'agent_monthly', 'code_monthly', 'content_tokens_monthly', 'sessions_per_week', 'session_hours',
     'is_public', 'sort',
 ])]
 class Plan extends Model
@@ -24,6 +24,7 @@ class Plan extends Model
             'price_monthly' => 'decimal:2',
             'text_monthly' => 'decimal:2',
             'agent_monthly' => 'decimal:2',
+            'code_monthly' => 'decimal:2',
             'content_tokens_monthly' => 'integer',
             'sessions_per_week' => 'decimal:2',
             'session_hours' => 'integer',
@@ -50,6 +51,7 @@ class Plan extends Model
         $monthly = match ($scope) {
             UsageScope::Text => $this->text_monthly,
             UsageScope::Agent => $this->agent_monthly,
+            UsageScope::Code => $this->code_monthly,
             UsageScope::Content => null,
         };
         if ($monthly === null) {

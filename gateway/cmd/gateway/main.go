@@ -11,6 +11,7 @@ import (
 	"syscall"
 	"time"
 
+	"availia/gateway/internal/code"
 	"availia/gateway/internal/config"
 	"availia/gateway/internal/laravel"
 	"availia/gateway/internal/stream"
@@ -37,12 +38,15 @@ func main() {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
 	})
+	lara := &laravel.Client{BaseURL: cfg.LaravelURL, Secret: cfg.Secret, HTTP: &http.Client{Timeout: 30 * time.Second}}
 	mux.Handle("GET /stream", &stream.Handler{
 		Redis:     rdb,
 		Providers: cfg.Providers,
-		Laravel:   &laravel.Client{BaseURL: cfg.LaravelURL, Secret: cfg.Secret, HTTP: &http.Client{Timeout: 30 * time.Second}},
+		Laravel:   lara,
 		Upstream:  &http.Client{Transport: upstream},
 	})
+	// Шлюз «Код»: расширения в IDE → AVAILIA → Polza (OpenAI и Anthropic формат)
+	(&code.Handler{Laravel: lara, Provider: cfg.Providers["polza"], Upstream: &http.Client{Transport: upstream}}).Routes(mux)
 
 	// WriteTimeout не ставим — он оборвал бы долгие стримы
 	srv := &http.Server{

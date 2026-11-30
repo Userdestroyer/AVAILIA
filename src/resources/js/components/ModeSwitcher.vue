@@ -1,6 +1,6 @@
 <script setup>
 import { Link, usePage } from '@inertiajs/vue3';
-import { AudioLines, Image, MessageSquareText, Shield, Video } from 'lucide-vue-next';
+import { AudioLines, CodeXml, Image, MessageSquareText, Shield, Video } from 'lucide-vue-next';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 
 const page = usePage();
@@ -10,6 +10,7 @@ const modes = computed(() => [
     { href: '/images', label: 'Изображения', icon: Image },
     { href: '/video', label: 'Видео', icon: Video },
     { href: '/audio', label: 'Аудио', icon: AudioLines },
+    { href: '/code', label: 'Код', icon: CodeXml },
     ...(page.props.auth.user?.role === 'admin' ? [{ href: '/admin', label: 'Админ', icon: Shield }] : []),
 ]);
 
